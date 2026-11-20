@@ -1,3 +1,14 @@
+# Secrets: the real API key lives here and must never be committed
 .env
+
+# Python and tooling
+.venv/
+venv/
 __pycache__/
+*.pyc
+.pytest_cache/
 .ipynb_checkpoints/
+
+# OS clutter
+.DS_Store
+Thumbs.db
