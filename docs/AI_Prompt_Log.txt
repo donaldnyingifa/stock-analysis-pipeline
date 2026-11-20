@@ -1,0 +1,138 @@
+AI PROMPT LOG: PROJECT 1 (WEEK 1)
+Environment, APIs, Git and Data Sourcing
+Student: Donald Nyingifa
+Tool: Claude (Anthropic), model Claude Opus 5.5
+Date used: November 19, 2026
+
+AI Assistance Declaration: I used Claude (Anthropic, Claude Opus 5.5) on November 19, 2026 to assist
+with verifying library version compatibility, troubleshooting API connectivity, explaining the Alpha
+Vantage JSON structure, debugging the yfinance column layout, critiquing my folder structure and
+README, evaluating data sources, and suggesting data integrity checks.
+Prompts used: the eight final prompts below.
+I manually verified all AI-generated outputs by running every script and notebook in a fresh virtual
+environment, running the unit tests, reading the provider documentation and checking each output
+file and log by hand.
+All final work, including calculations and scripting, was done by me. I take full responsibility for
+the accuracy, originality, and completeness of this submission.
+
+Privacy: no personal, proprietary or sensitive information was shared. No API keys were pasted
+into the AI tool.
+
+======================================================================================================
+1. VERSION COMPATIBILITY (Part 1)
+======================================================================================================
+PROMPT: "I am on Python 3.13 with pandas 3.1, numpy 2.5, matplotlib 3.11, scikit-learn 1.9 and
+yfinance 1.8. Are these versions compatible with each other, and is there anything I should pin?"
+
+KEY RESPONSE: All of these support Python 3.13. pandas 3.x is built against numpy 2.x, so they should
+be upgraded together. Many tutorials use pandas behaviour that has changed (read_csv date_parser,
+the automatic forward fill inside pct_change), so use parse_dates and pass fill_method=None. Pin
+minimum versions (>=) in requirements.txt rather than exact versions for a course project.
+
+WHAT I DID: Pinned minimum versions, used parse_dates and fill_method=None, and confirmed every
+import and test calculation in notebooks/00_environment_test.ipynb.
+
+======================================================================================================
+2. CONNECTIVITY TROUBLESHOOTING (Parts 1 and 2)
+======================================================================================================
+PROMPT: "My yfinance download fails with 'curl: (7) CONNECT tunnel failed, response 403' and requests
+to alphavantage.co raise ProxyError. pip install works fine. What is going on and how should my
+script handle it?"
+
+KEY RESPONSE: A 403 on the CONNECT step means a network proxy is refusing to open the tunnel to that
+host. It is not an API key problem or a library bug, and retrying will not help. Package installs
+work because the package index is allowed through the proxy. Handle it with a clear fallback order,
+log the exact reason each source failed, and record which source produced each file.
+
+WHAT I DID: Built the Alpha Vantage, yfinance, offline fallback chain, logged both test runs in
+outputs/logs/api_test.log, and added outputs/source_manifest.csv.
+
+======================================================================================================
+3. ALPHA VANTAGE JSON STRUCTURE (Part 2)
+======================================================================================================
+PROMPT: "Explain the structure of an Alpha Vantage TIME_SERIES_DAILY JSON response, what each field
+means, and which error messages I should check for before parsing the data."
+
+KEY RESPONSE: Two top level keys. "Meta Data" holds 1. Information, 2. Symbol, 3. Last Refreshed,
+4. Output Size (Compact = latest 100 days, Full = full history) and 5. Time Zone (US/Eastern).
+"Time Series (Daily)" is an object keyed by date (newest first) where each value holds 1. open,
+2. high, 3. low, 4. close and 5. volume, all as strings. Errors come back with HTTP 200 under
+"Error Message" (bad symbol or function), "Note" (per minute limit) or "Information" (daily limit
+or key problem), so check for those keys before parsing.
+
+WHAT I DID: Checked the field list against the Alpha Vantage documentation. parse_daily_json() checks
+the error keys first, converts strings to numbers, renames columns and sorts oldest first. Six pytest
+cases cover normal data and every error key.
+
+======================================================================================================
+4. YFINANCE COLUMN LAYOUT (Part 2)
+======================================================================================================
+PROMPT: "yf.download returns columns as a MultiIndex like ('Close', 'AAPL'). How do I flatten this
+into Date, Open, High, Low, Close, Adj Close, Volume, and how do I detect a failed download?"
+
+KEY RESPONSE: Take level 0 of the column MultiIndex, reset the index to get Date, and pass
+auto_adjust=False to keep Adj Close. A failed download usually returns an empty DataFrame rather
+than raising, so check df.empty and raise your own error.
+
+WHAT I DID: Implemented in scripts/fetch_yfinance.py and confirmed the empty frame check is what
+triggers the fallback in the logs.
+
+======================================================================================================
+5. FOLDER STRUCTURE CRITIQUE (Part 3)
+======================================================================================================
+PROMPT: "Critique this folder structure for a stock data project (data/, scripts/, notebooks/,
+outputs/, docs/) and suggest improvements for keeping paths and API keys out of my scripts."
+
+KEY RESPONSE: (1) split data into raw and processed; (2) central config.py for paths, tickers and
+dates; (3) API key in .env, excluded by .gitignore, with a committed .env.example; (4) requirements.txt;
+(5) tests folder; (6) outputs/logs and outputs/figures; (7) number notebooks in running order;
+(8) consider a src/ package with setup.py; (9) consider keeping data out of Git with a tool like DVC.
+
+WHAT I DID: Adopted 1 to 7. Rejected 8 (too heavy for five scripts) and 9 (files are small and the
+brief requires them in the repository). Documented in README.md.
+
+======================================================================================================
+6. README REVIEW (Part 3)
+======================================================================================================
+PROMPT: "Review my README for clarity. Is it obvious to a new team member what the project does, how
+to set it up and where each file lives?"
+
+KEY RESPONSE: Put setup and run commands near the top, explain the data source fallback order in a
+small table, and state clearly whether the data in the repository is live or simulated so nobody
+mistakes it for real prices.
+
+WHAT I DID: Restructured the README with Setup and How to run sections, a fallback table and a
+"Current status of the data" paragraph.
+
+======================================================================================================
+7. DATA SOURCE EVALUATION (Part 4)
+======================================================================================================
+PROMPT: "Here is my comparison table of Alpha Vantage, Yahoo Finance (yfinance), Quandl and FRED
+covering data types, coverage, update frequency and licensing. Check it for errors and tell me which
+sources are most reliable for daily OHLCV data for five US tech stocks in a student project."
+
+KEY RESPONSE: Three corrections: Quandl is now Nasdaq Data Link and its free WIKI stock prices stopped
+updating in 2018; the Alpha Vantage free tier is 25 requests per day, not 500; yfinance is unofficial
+and Yahoo's terms limit it to personal use. Recommendation: yfinance as the primary source for
+historical prices, Alpha Vantage as a keyed secondary and validation source, FRED for macro data
+such as a risk free rate. Avoid depending on one unofficial source.
+
+WHAT I DID: Checked each correction against the providers' own pages, fixed the table, and wrote the
+recommendation into docs/SSD_Donald_Nyingifa.docx.
+
+======================================================================================================
+8. DATA INTEGRITY SANITY CHECKS (Part 5)
+======================================================================================================
+PROMPT: "I have daily OHLCV CSVs for AAPL, MSFT, GOOGL, AMZN and TSLA. Beyond counting NaNs and missing
+dates, what sanity checks should I run to verify the integrity of this data before analysis?"
+
+KEY RESPONSE: Parse dates and confirm the range; look for exact duplicates and repeated dates; check
+chronological order; compare dates with the exchange calendar, not just weekdays; prices strictly
+positive and volume not negative; OHLC logic (High is the maximum, Low the minimum); Close equals Adj
+Close when there are no splits or dividends; flag implausible daily moves for review rather than
+deleting them; ideally cross check against a second provider.
+
+WHAT I DID: Implemented every check except the second provider cross check (not possible without
+network access) in scripts/data_quality_check.py. The calendar check changed my conclusion: the one
+"missing weekday" was New Year's Day, and 20 rows per file sit on NYSE holidays. The single TSLA move
+above 15% was inspected and kept. Results are in docs/Data_Summary_Report_Donald_Nyingifa.docx.
