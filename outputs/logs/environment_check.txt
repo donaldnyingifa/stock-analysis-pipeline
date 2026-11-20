@@ -1,0 +1,12 @@
+Environment check run at 2026-11-19 21:07:13
+Python     : 3.13.18 (/home/claude/W1/.venv/bin/python)
+Platform   : Linux 6.18.44-fc-v726 (x86_64)
+Python >= 3.10 : PASS
+  [PASS] pandas      3.1.1
+  [PASS] numpy       2.5.5
+  [PASS] matplotlib  3.11.2
+  [PASS] sklearn     1.9.1
+  [PASS] yfinance    1.8.0
+  [PASS] requests    2.34.2
+  [PASS] jupyterlab  4.6.6
+RESULT: all checks passed

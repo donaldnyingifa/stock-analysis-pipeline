@@ -1,0 +1,11 @@
+# Core analysis stack (Python 3.10 or newer)
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+scikit-learn>=1.4
+# Data access
+yfinance>=0.2.40
+requests>=2.31
+# Notebooks and tests
+jupyterlab>=4.1
+pytest>=8.0
