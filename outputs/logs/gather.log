@@ -1,18 +1,8 @@
-2026-11-19 21:07:55 | INFO    | ======================================================================
-2026-11-19 21:07:55 | INFO    | Gathering AAPL, MSFT, GOOGL, AMZN, TSLA (offline=False)
-2026-11-19 21:07:57 | WARNING | AAPL  yfinance failed: yfinance returned no rows for AAPL
-2026-11-19 21:07:57 | WARNING | AAPL  Alpha Vantage failed: no Alpha Vantage key configured
-2026-11-19 21:07:57 | INFO    | AAPL  saved from offline simulated Week 1 data   529 rows  2024-01-02 to 2025-12-31
-2026-11-19 21:07:58 | WARNING | MSFT  yfinance failed: yfinance returned no rows for MSFT
-2026-11-19 21:07:58 | WARNING | MSFT  Alpha Vantage failed: no Alpha Vantage key configured
-2026-11-19 21:07:58 | INFO    | MSFT  saved from offline simulated Week 1 data   530 rows  2024-01-02 to 2025-12-31
-2026-11-19 21:07:58 | WARNING | GOOGL yfinance failed: yfinance returned no rows for GOOGL
-2026-11-19 21:07:58 | WARNING | GOOGL Alpha Vantage failed: no Alpha Vantage key configured
-2026-11-19 21:07:58 | INFO    | GOOGL saved from offline simulated Week 1 data   527 rows  2024-01-02 to 2025-12-31
-2026-11-19 21:07:59 | WARNING | AMZN  yfinance failed: yfinance returned no rows for AMZN
-2026-11-19 21:07:59 | WARNING | AMZN  Alpha Vantage failed: no Alpha Vantage key configured
-2026-11-19 21:07:59 | INFO    | AMZN  saved from offline simulated Week 1 data   526 rows  2024-01-02 to 2025-12-31
-2026-11-19 21:08:00 | WARNING | TSLA  yfinance failed: yfinance returned no rows for TSLA
-2026-11-19 21:08:00 | WARNING | TSLA  Alpha Vantage failed: no Alpha Vantage key configured
-2026-11-19 21:08:00 | INFO    | TSLA  saved from offline simulated Week 1 data   527 rows  2024-01-02 to 2025-12-31
-2026-11-19 21:08:00 | INFO    | Manifest written to outputs/source_manifest.csv (5 of 5 tickers saved)
+2026-12-08 02:28:55 | INFO    | ======================================================================
+2026-12-08 02:28:55 | INFO    | Gathering AAPL, MSFT, GOOGL, AMZN, TSLA (offline=False)
+2026-12-08 02:28:56 | INFO    | AAPL  saved from yfinance                        502 rows  2024-01-02 to 2025-12-31
+2026-12-08 02:28:56 | INFO    | MSFT  saved from yfinance                        502 rows  2024-01-02 to 2025-12-31
+2026-12-08 02:28:56 | INFO    | GOOGL saved from yfinance                        502 rows  2024-01-02 to 2025-12-31
+2026-12-08 02:28:56 | INFO    | AMZN  saved from yfinance                        502 rows  2024-01-02 to 2025-12-31
+2026-12-08 02:28:57 | INFO    | TSLA  saved from yfinance                        502 rows  2024-01-02 to 2025-12-31
+2026-12-08 02:28:57 | INFO    | Manifest written to outputs/source_manifest.csv (5 of 5 tickers saved)

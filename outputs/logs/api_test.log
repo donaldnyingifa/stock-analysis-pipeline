@@ -1,33 +1,15 @@
-2026-11-19 21:07:18 | INFO    | ======================================================================
-2026-11-19 21:07:18 | INFO    | API test started
-2026-11-19 21:07:18 | WARNING | Alpha Vantage failed: AlphaVantageError: ALPHAVANTAGE_API_KEY is not set (copy .env.example to .env and add your key)
-2026-11-19 21:07:18 | INFO    | Trying yfinance fallback for AAPL
-2026-11-19 21:07:19 | WARNING | Cookie fetch from fc.yahoo.com failed (ConnectionError), continuing without it
-2026-11-19 21:07:19 | WARNING | Cookie/crumb fetch failed (ConnectionError), continuing without crumb
-2026-11-19 21:07:19 | ERROR   | Failed to get ticker 'AAPL' reason: Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-11-19 21:07:19 | WARNING | Cookie/crumb fetch failed (ConnectionError), continuing without crumb
-2026-11-19 21:07:20 | ERROR   | 
-1 Failed download:
-2026-11-19 21:07:20 | ERROR   | ['AAPL']: ConnectionError('Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
-2026-11-19 21:07:20 | WARNING | yfinance failed: RuntimeError: yfinance returned no rows for AAPL
-2026-11-19 21:07:20 | INFO    | Using offline simulated Week 1 file data/raw/AAPL_raw.csv
-2026-11-19 21:07:20 | INFO    | SUCCESS via offline simulated file: 100 rows, 2025-08-15 to 2025-12-31
-2026-11-19 21:07:20 | INFO    | Saved data/raw/aapl_sample.csv
-2026-11-19 21:07:20 | INFO    | Missing values per column: {'Date': 0, 'Open': 3, 'High': 2, 'Low': 1, 'Close': 0, 'Volume': 0}
-2026-11-19 21:07:20 | INFO    | ======================================================================
-2026-11-19 21:07:20 | INFO    | API test started
-2026-11-19 21:07:20 | INFO    | Requesting AAPL TIME_SERIES_DAILY from Alpha Vantage
-2026-11-19 21:07:20 | WARNING | Alpha Vantage failed: ProxyError: HTTPSConnectionPool(host='www.alphavantage.co', port=443): Max retries exceeded with url: /query?function=TIME_SERIES_DAILY&symbol=AAPL&outputsize=compact&apikey=demo (Caused by ProxyError('Unable to 
-2026-11-19 21:07:20 | INFO    | Trying yfinance fallback for AAPL
-2026-11-19 21:07:21 | WARNING | Cookie fetch from fc.yahoo.com failed (ConnectionError), continuing without it
-2026-11-19 21:07:21 | WARNING | Cookie/crumb fetch failed (ConnectionError), continuing without crumb
-2026-11-19 21:07:21 | ERROR   | Failed to get ticker 'AAPL' reason: Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-11-19 21:07:22 | WARNING | Cookie/crumb fetch failed (ConnectionError), continuing without crumb
-2026-11-19 21:07:22 | ERROR   | 
-1 Failed download:
-2026-11-19 21:07:22 | ERROR   | ['AAPL']: ConnectionError('Failed to perform, curl: (7) CONNECT tunnel failed, response 403. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
-2026-11-19 21:07:22 | WARNING | yfinance failed: RuntimeError: yfinance returned no rows for AAPL
-2026-11-19 21:07:22 | INFO    | Using offline simulated Week 1 file data/raw/AAPL_raw.csv
-2026-11-19 21:07:22 | INFO    | SUCCESS via offline simulated file: 100 rows, 2025-08-15 to 2025-12-31
-2026-11-19 21:07:22 | INFO    | Saved data/raw/aapl_sample.csv
-2026-11-19 21:07:22 | INFO    | Missing values per column: {'Date': 0, 'Open': 3, 'High': 2, 'Low': 1, 'Close': 0, 'Volume': 0}
+2026-12-08 02:22:36 | INFO    | ======================================================================
+2026-12-08 02:22:36 | INFO    | API test started
+2026-12-08 02:22:36 | WARNING | Alpha Vantage failed: AlphaVantageError: ALPHAVANTAGE_API_KEY is not set (copy .env.example to .env and add your key)
+2026-12-08 02:22:36 | INFO    | Trying yfinance fallback for AAPL
+2026-12-08 02:22:37 | INFO    | SUCCESS via yfinance: 100 rows, 2025-08-11 to 2025-12-31
+2026-12-08 02:22:37 | INFO    | Saved data/raw/aapl_sample.csv
+2026-12-08 02:22:37 | INFO    | Missing values per column: {'Date': 0, 'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Volume': 0}
+2026-12-08 02:23:41 | INFO    | ======================================================================
+2026-12-08 02:23:41 | INFO    | API test started
+2026-12-08 02:23:41 | INFO    | Requesting AAPL TIME_SERIES_DAILY from Alpha Vantage
+2026-12-08 02:23:41 | INFO    | HTTP status 200, 21389 bytes
+2026-12-08 02:23:41 | INFO    | Meta Data: symbol=AAPL last_refreshed=2026-12-07 time_zone=US/Eastern
+2026-12-08 02:23:41 | INFO    | SUCCESS via Alpha Vantage: 100 rows, 2026-07-17 to 2026-12-07
+2026-12-08 02:23:41 | INFO    | Saved data/raw/aapl_sample.csv
+2026-12-08 02:23:41 | INFO    | Missing values per column: {'Date': 0, 'Open': 0, 'High': 0, 'Low': 0, 'Close': 0, 'Volume': 0}

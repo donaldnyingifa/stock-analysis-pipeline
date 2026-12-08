@@ -1,6 +1,6 @@
 Ticker,Source,Rows,First date,Last date,File,Retrieved
-AAPL,offline simulated Week 1 data,529,2024-01-02,2025-12-31,data/raw/AAPL_raw.csv,2026-11-19 21:07:57
-MSFT,offline simulated Week 1 data,530,2024-01-02,2025-12-31,data/raw/MSFT_raw.csv,2026-11-19 21:07:58
-GOOGL,offline simulated Week 1 data,527,2024-01-02,2025-12-31,data/raw/GOOGL_raw.csv,2026-11-19 21:07:58
-AMZN,offline simulated Week 1 data,526,2024-01-02,2025-12-31,data/raw/AMZN_raw.csv,2026-11-19 21:07:59
-TSLA,offline simulated Week 1 data,527,2024-01-02,2025-12-31,data/raw/TSLA_raw.csv,2026-11-19 21:08:00
+AAPL,yfinance,502,2024-01-02,2025-12-31,data/raw/AAPL_raw.csv,2026-12-08 02:28:56
+MSFT,yfinance,502,2024-01-02,2025-12-31,data/raw/MSFT_raw.csv,2026-12-08 02:28:56
+GOOGL,yfinance,502,2024-01-02,2025-12-31,data/raw/GOOGL_raw.csv,2026-12-08 02:28:56
+AMZN,yfinance,502,2024-01-02,2025-12-31,data/raw/AMZN_raw.csv,2026-12-08 02:28:56
+TSLA,yfinance,502,2024-01-02,2025-12-31,data/raw/TSLA_raw.csv,2026-12-08 02:28:57
