@@ -2,7 +2,7 @@
 
 **Author:** Donald Nyingifa
 **Course:** BDACAP / Data Analytics with Capstone Project, Project 1 (Week 1): Environment, APIs, Git and Data Sourcing
-**Repository:** https://github.com/YOUR-USERNAME/stock-analysis-pipeline  *(replace with the real link after pushing)*
+**Repository:** https://github.com/donaldnyingifa/stock-analysis-pipeline
 
 > **AI Assistance Declaration:** I used Claude (Anthropic, Claude Opus 5.5) on November 19, 2026 to assist with reviewing and improving the folder structure, writing this README, checking library version compatibility, explaining the Alpha Vantage JSON response, evaluating data sources and suggesting data integrity checks.
 >
@@ -105,8 +105,3 @@ My first layout was the five folders from the brief (`data/`, `scripts/`, `noteb
 | Number notebooks so they sort in running order | Adopted |
 | Move scripts into an installable `src/` package with `setup.py` | Not adopted for now; too heavy for five scripts |
 | Keep data out of Git and use a tool such as DVC | Not adopted; the files are small and the assignment requires them in the repository |
-
-## Next steps
-
-* Project 2: clean the raw files (duplicates, gaps, invalid values, holiday rows) into `data/processed/`.
-* Cross check prices against a second live provider once network access is available.
