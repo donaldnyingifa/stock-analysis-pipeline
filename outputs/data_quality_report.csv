@@ -1,6 +1,0 @@
-Ticker,Rows,First date,Last date,Unparseable dates,Exact duplicate rows,Repeated dates,Rows out of order,Missing trading days,Rows on market holidays,NaN cells,Rows with any NaN,Non positive prices,Negative volume,Zero volume,High/Low violations,Close differs from Adj Close,Daily moves over 15%
-AAPL,502,2024-01-02,2025-12-31,0,0,0,0,0,0,0,0,0,0,0,0,502,1
-MSFT,502,2024-01-02,2025-12-31,0,0,0,0,0,0,0,0,0,0,0,0,502,0
-GOOGL,502,2024-01-02,2025-12-31,0,0,0,0,0,0,0,0,0,0,0,0,502,0
-AMZN,502,2024-01-02,2025-12-31,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-TSLA,502,2024-01-02,2025-12-31,0,0,0,0,0,0,0,0,0,0,0,0,0,4

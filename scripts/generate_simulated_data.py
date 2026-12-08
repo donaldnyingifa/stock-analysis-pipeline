@@ -2,6 +2,7 @@
 Offline data source: reproducible simulated OHLCV data for the five project tickers.
 Used automatically by gather_tickers.py when neither yfinance nor Alpha Vantage can be reached,
 and on its own with:  python scripts/generate_simulated_data.py
+Files are written to data/simulated/, so real downloads in data/raw/ are never overwritten.
 
 The fixed random seed means the same five files are produced every time, so the
 later cleaning and analysis projects can always be rerun from scratch.
@@ -24,12 +25,12 @@ the accuracy, originality, and completeness of this submission.
 import numpy as np
 import pandas as pd
 
-from config import RAW_DIR
+from config import SIM_DIR
 
 SEED = 777
 
 
-def generate(only=None):
+def generate(only=None, out_dir=SIM_DIR):
     """Write the simulated raw CSVs. only: list of tickers to write (default all five).
     Every ticker is always simulated in the same order so the output never depends on `only`."""
     rng = np.random.default_rng(SEED)
@@ -101,7 +102,7 @@ def generate(only=None):
         df = df.iloc[order]
 
         if only is None or ticker in only:
-            df.to_csv(RAW_DIR / f"{ticker}_raw.csv", index=False)
+            df.to_csv(out_dir / f"{ticker}_raw.csv", index=False)
             print(f"{ticker}: {len(df)} raw rows written")
 
 

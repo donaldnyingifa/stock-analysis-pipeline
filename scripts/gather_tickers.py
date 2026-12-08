@@ -3,8 +3,9 @@ Part 5: retrieve daily OHLCV data for five tickers and save one CSV per ticker i
 Run from the project root:  python scripts/gather_tickers.py            (try live sources first)
                             python scripts/gather_tickers.py --offline  (skip the network)
 
-For each ticker the script tries yfinance, then Alpha Vantage, then the offline simulated
-Week 1 dataset. Whichever source is used is recorded in outputs/source_manifest.csv so the
+For each ticker the script tries yfinance, then Alpha Vantage. If both fail it keeps the file already
+in data/raw/ (so a failed run never replaces real data), and only if there is none does it fall back to
+the offline simulated dataset. Whichever source is used is recorded in outputs/source_manifest.csv so the
 origin of every file is always known.
 
 AI Assistance Declaration: I used Claude (Anthropic, Claude Opus 5.5) on November 19, 2026 to assist
@@ -25,7 +26,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from config import LOG_DIR, OHLCV_COLUMNS, OUTPUTS_DIR, RAW_DIR, TICKERS, get_alpha_vantage_key
+from config import LOG_DIR, OHLCV_COLUMNS, OUTPUTS_DIR, RAW_DIR, SIM_DIR, TICKERS, get_alpha_vantage_key
 
 logging.basicConfig(
     level=logging.INFO,
@@ -58,11 +59,19 @@ def try_alpha_vantage(ticker):
     return df[OHLCV_COLUMNS]
 
 
+def try_existing(ticker):
+    """Keep the file already in data/raw/ (for example an earlier live download) instead of replacing it."""
+    path = RAW_DIR / f"{ticker}_raw.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"no existing file {path.name}")
+    return pd.read_csv(path)
+
+
 def try_offline(ticker):
-    """Write the simulated Week 1 file for this ticker only (never overwrites the others)."""
+    """Last resort: simulated data, generated in data/simulated/ and used only when no real file exists."""
     from generate_simulated_data import generate
     generate(only=[ticker])
-    return pd.read_csv(RAW_DIR / f"{ticker}_raw.csv")
+    return pd.read_csv(SIM_DIR / f"{ticker}_raw.csv")
 
 
 def main():
@@ -75,7 +84,7 @@ def main():
     manifest = []
     for ticker in TICKERS:
         sources = [] if args.offline else [("yfinance", try_yfinance), ("Alpha Vantage", try_alpha_vantage)]
-        sources.append(("offline simulated Week 1 data", try_offline))
+        sources += [("existing local file (kept)", try_existing), ("offline simulated data", try_offline)]
         for name, func in sources:
             try:
                 df = func(ticker)

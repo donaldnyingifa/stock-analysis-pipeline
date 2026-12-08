@@ -4,7 +4,7 @@
 **Course:** BDACAP / Data Analytics with Capstone Project, Project 1 (Week 1): Environment, APIs, Git and Data Sourcing
 **Repository:** https://github.com/donaldnyingifa/stock-analysis-pipeline
 
-> **AI Assistance Declaration:** I used Claude (Anthropic, Claude Opus 5.5) on November 19, 2026 to assist with reviewing and improving the folder structure, writing this README, checking library version compatibility, explaining the Alpha Vantage JSON response, evaluating data sources and suggesting data integrity checks.
+> **AI Assistance Declaration:** I used Claude (Anthropic, Claude Opus 5.5) on November 19 and December 8, 2026 to assist with reviewing and improving the folder structure, writing this README, checking library version compatibility, explaining the Alpha Vantage JSON response, evaluating data sources and suggesting data integrity checks.
 >
 > **Prompts used:** "Critique this folder structure for a stock data project (data/, scripts/, notebooks/, outputs/, docs/) and suggest improvements for keeping paths and API keys out of my scripts." and "Review my README for clarity. Is it obvious to a new team member what the project does, how to set it up and where each file lives?" (all other prompts are in `docs/AI_Prompt_Log.txt`).
 >
@@ -27,7 +27,8 @@ stock-analysis-pipeline/
 │   ├── raw/                  untouched downloads, never edited by hand
 │   │   ├── aapl_sample.csv   Part 2 API test output (100 most recent days)
 │   │   └── <TICKER>_raw.csv  Part 5 datasets, one per ticker
-│   └── processed/            cleaned data (filled in Project 2)
+│   ├── processed/            cleaned data (filled in Project 2)
+│   └── simulated/            offline fallback data, kept apart from real downloads
 ├── scripts/
 │   ├── config.py             paths, tickers, dates and API key loading in one place
 │   ├── check_environment.py  Part 1: verifies Python and library versions
@@ -84,11 +85,12 @@ jupyter lab                              # open the notebooks
 |---|---|---|---|
 | 1 | Alpha Vantage `TIME_SERIES_DAILY` | Yes (free) | Part 2 API test |
 | 2 | yfinance (Yahoo Finance) | No | Part 2 fallback, first choice in Part 5 |
-| 3 | Offline simulated Week 1 data | No | Used only when both APIs are unreachable |
+| 3 | Existing file in `data/raw/` (kept as is) | No | A failed run never overwrites real data |
+| 4 | Offline simulated data in `data/simulated/` | No | Only when both APIs fail and no real file exists |
 
 Every run is logged in `outputs/logs/`, and `outputs/source_manifest.csv` records which source produced each file, so it is always clear whether a dataset is live or simulated.
 
-**Current status of the data in this repository:** the build environment's network proxy blocked both APIs (HTTP 403 on the connection), which is recorded in `outputs/logs/api_test.log`. The CSVs in `data/raw/` therefore come from the offline simulated source, which uses a fixed random seed so they can be recreated exactly. Running `gather_tickers.py` on a machine with normal internet access replaces them with live data without any code changes.
+**Current status of the data in this repository:** live data. On 8 December 2026 the scripts were run on my Mac. Alpha Vantage returned 100 days of AAPL prices (see `outputs/logs/api_test.log`), and yfinance downloaded all 502 trading days of 2024 and 2025 for the five tickers (see `outputs/source_manifest.csv`). The offline simulated source is still in the code as a last resort fallback and is used by later course projects whose briefs require synthetic data.
 
 ## Folder structure: AI review and changes
 

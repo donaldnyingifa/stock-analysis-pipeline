@@ -7,7 +7,7 @@ Run from the project root:  python scripts/fetch_alpha_vantage.py
 Source order:
   1. Alpha Vantage TIME_SERIES_DAILY (needs ALPHAVANTAGE_API_KEY in .env)
   2. yfinance download (no key needed)
-  3. Offline simulated Week 1 file data/raw/AAPL_raw.csv (last 100 trading days)
+  3. Existing local file data/raw/AAPL_raw.csv (last 100 trading days), or simulated data if there is none
 
 AI Assistance Declaration: I used Claude (Anthropic, Claude Opus 5.5) on November 19, 2026 to assist
 with explaining the Alpha Vantage JSON structure, validating field meanings and designing the
@@ -99,11 +99,14 @@ def from_yfinance():
 
 def from_offline_file():
     path = RAW_DIR / f"{SYMBOL}_raw.csv"
-    if not path.exists():
-        log.info("Offline file missing, generating simulated Week 1 data first")
+    if path.exists():
+        log.info("Using existing local file %s", path.relative_to(RAW_DIR.parents[1]))
+    else:
+        from config import SIM_DIR
         from generate_simulated_data import generate
+        log.info("No local file, generating simulated data in data/simulated/")
         generate(only=[SYMBOL])
-    log.info("Using offline simulated Week 1 file %s", path.relative_to(RAW_DIR.parents[1]))
+        path = SIM_DIR / f"{SYMBOL}_raw.csv"
     df = pd.read_csv(path)
     return df[SAMPLE_COLUMNS].tail(100).reset_index(drop=True)
 
@@ -112,7 +115,7 @@ def main():
     log.info("=" * 70)
     log.info("API test started")
     sources = [("Alpha Vantage", from_alpha_vantage), ("yfinance", from_yfinance),
-               ("offline simulated file", from_offline_file)]
+               ("local file", from_offline_file)]
     for name, func in sources:
         try:
             df = func()

@@ -18,10 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
+SIM_DIR = ROOT / "data" / "simulated"        # offline simulated data lives here, never in data/raw
 OUTPUTS_DIR = ROOT / "outputs"
 LOG_DIR = OUTPUTS_DIR / "logs"
 FIG_DIR = OUTPUTS_DIR / "figures"
-for folder in (RAW_DIR, PROCESSED_DIR, LOG_DIR, FIG_DIR):
+for folder in (RAW_DIR, PROCESSED_DIR, SIM_DIR, LOG_DIR, FIG_DIR):
     folder.mkdir(parents=True, exist_ok=True)
 
 # The five tickers for this project

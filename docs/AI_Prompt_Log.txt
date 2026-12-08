@@ -2,13 +2,13 @@ AI PROMPT LOG: PROJECT 1 (WEEK 1)
 Environment, APIs, Git and Data Sourcing
 Student: Donald Nyingifa
 Tool: Claude (Anthropic), model Claude Opus 5.5
-Date used: November 19, 2026
+Dates used: November 19 and December 8, 2026
 
-AI Assistance Declaration: I used Claude (Anthropic, Claude Opus 5.5) on November 19, 2026 to assist
+AI Assistance Declaration: I used Claude (Anthropic, Claude Opus 5.5) on November 19 and December 8, 2026 to assist
 with verifying library version compatibility, troubleshooting API connectivity, explaining the Alpha
 Vantage JSON structure, debugging the yfinance column layout, critiquing my folder structure and
-README, evaluating data sources, and suggesting data integrity checks.
-Prompts used: the eight final prompts below.
+README, evaluating data sources, and suggesting and interpreting data integrity checks.
+Prompts used: the nine final prompts below.
 I manually verified all AI-generated outputs by running every script and notebook in a fresh virtual
 environment, running the unit tests, reading the provider documentation and checking each output
 file and log by hand.
@@ -30,7 +30,9 @@ the automatic forward fill inside pct_change), so use parse_dates and pass fill_
 minimum versions (>=) in requirements.txt rather than exact versions for a course project.
 
 WHAT I DID: Pinned minimum versions, used parse_dates and fill_method=None, and confirmed every
-import and test calculation in notebooks/00_environment_test.ipynb.
+import and test calculation in notebooks/00_environment_test.ipynb. On my Mac I installed Python 3.15.2,
+which is newer than the version I first asked about; the AI's caution was that a very new Python can
+lack compatible builds, but every library installed and passed check_environment.py.
 
 ======================================================================================================
 2. CONNECTIVITY TROUBLESHOOTING (Parts 1 and 2)
@@ -44,8 +46,12 @@ host. It is not an API key problem or a library bug, and retrying will not help.
 work because the package index is allowed through the proxy. Handle it with a clear fallback order,
 log the exact reason each source failed, and record which source produced each file.
 
-WHAT I DID: Built the Alpha Vantage, yfinance, offline fallback chain, logged both test runs in
-outputs/logs/api_test.log, and added outputs/source_manifest.csv.
+WHAT I DID: Built the Alpha Vantage, yfinance, offline fallback chain, logged every attempt in
+outputs/logs/api_test.log, and added outputs/source_manifest.csv. The final run on my Mac reached both
+APIs. A plain web request to Yahoo returned HTTP 429 (Too Many Requests); I asked about that too, and the
+AI explained that yfinance handles Yahoo's cookie check itself, which the successful download confirmed.
+Once live data existed, I changed the fallback so a failed run keeps the existing real file and writes
+simulated data only to data/simulated/.
 
 ======================================================================================================
 3. ALPHA VANTAGE JSON STRUCTURE (Part 2)
@@ -132,7 +138,27 @@ positive and volume not negative; OHLC logic (High is the maximum, Low the minim
 Close when there are no splits or dividends; flag implausible daily moves for review rather than
 deleting them; ideally cross check against a second provider.
 
-WHAT I DID: Implemented every check except the second provider cross check (not possible without
-network access) in scripts/data_quality_check.py. The calendar check changed my conclusion: the one
-"missing weekday" was New Year's Day, and 20 rows per file sit on NYSE holidays. The single TSLA move
-above 15% was inspected and kept. Results are in docs/Data_Summary_Report_Donald_Nyingifa.docx.
+WHAT I DID: Implemented every check except the second provider cross check in
+scripts/data_quality_check.py. On the earlier simulated test data the checks found every injected fault
+(duplicates, gaps, a zero price, rows on holidays). On the live data they report clean: no gaps,
+duplicates or invalid values, and the dates match the NYSE calendar exactly, including the unscheduled
+closure on 9 January 2025.
+
+======================================================================================================
+9. INTERPRETING THE LIVE RESULTS (Part 5)
+======================================================================================================
+PROMPT: "My live yfinance data passes every integrity check, but Close differs from Adj Close on every row
+for AAPL, MSFT and GOOGL, and five days moved more than 15%. Are these data problems or real features of
+the market?"
+
+KEY RESPONSE: Both are features. Adj Close is back adjusted for dividends, so for dividend payers every
+earlier price is scaled down after each payout; companies with no dividend (AMZN, TSLA) match exactly.
+The adjustment is made up to the download date, so even the last row can differ and a later download can
+give slightly different values; record the retrieval date. Large moves should be checked for consistency
+(open, high, low, volume) and kept if genuine, because deleting them understates risk.
+
+WHAT I DID: Counted the steps in Adj Close / Close: 8 for AAPL, 8 for MSFT and 7 for GOOGL, matching
+quarterly dividends with GOOGL's first payout in mid 2024. Inspected all five extreme days: each has
+consistent prices and 1.6 to 3.6 times normal volume, for example 9 April 2025 (AAPL +15.3%, TSLA +22.7%),
+the day a 90 day pause on new US tariffs was announced. Results are in notebook 01 and
+docs/Data_Summary_Report_Donald_Nyingifa.docx.
